@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Today's Bets — Edge Finder</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Nunito', sans-serif;
+        background: #0D0D1A;
+        color: #FFFEF7;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .topbar {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 20px;
+        background: rgba(255,255,255,0.02);
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .topbar h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.2rem;
+        color: #FFE082;
+    }
+    .back-link {
+        padding: 8px 18px;
+        border-radius: 20px;
+        border: 1.5px solid rgba(212,160,23,0.4);
+        background: rgba(212,160,23,0.08);
+        color: #FFE082;
+        font-family: 'Nunito', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+    .back-link:hover {
+        background: rgba(212,160,23,0.18);
+        border-color: #D4A017;
+    }
+    .content {
+        max-width: 700px;
+        width: 100%;
+        padding: 40px 20px;
+        text-align: center;
+    }
+    .content h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        color: #FFE082;
+        margin-bottom: 12px;
+    }
+    .content p {
+        color: #8A7A5A;
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+    .bets-list {
+        margin-top: 24px;
+        text-align: left;
+    }
+    .bet-card {
+        padding: 16px;
+        margin-bottom: 12px;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 14px;
+    }
+    .bet-card .bet-label {
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #10B981;
+        margin-bottom: 6px;
+    }
+    .bet-card .bet-matchup {
+        font-family: 'Playfair Display', serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #FFE082;
+        margin-bottom: 4px;
+    }
+    .bet-card .bet-detail {
+        font-size: 0.8rem;
+        color: #8A7A5A;
+    }
+    .empty-state {
+        padding: 40px;
+        color: #555;
+        font-size: 0.85rem;
+    }
+</style>
+</head>
+<body>
+    <div class="topbar">
+        <h2>Today's Bets</h2>
+        <a href="/#dashboard" class="back-link">BACK TO DASHBOARD</a>
+    </div>
+    <div class="content">
+        <h3>Your Locked Picks</h3>
+        <p>Bets you've committed to today. Track results here.</p>
+        <div class="bets-list" id="betsList"></div>
+    </div>
+
+<script>
+// Load locked bets from localStorage
+function renderBets() {
+    const container = document.getElementById('betsList');
+    const upset = (() => {
+        try { return JSON.parse(localStorage.getItem('ef_upset_special') || 'null'); } catch { return null; }
+    })();
+
+    let html = '';
+
+    if (upset) {
+        html += `
+        <div class="bet-card">
+            <div class="bet-label">UPSET SPECIAL</div>
+            <div class="bet-matchup">${upset.matchup || 'Unknown'}</div>
+            <div class="bet-detail">Picked at ${upset.time || '?'} · ${upset.sport?.toUpperCase() || ''}</div>
+        </div>`;
+    }
+
+    if (!html) {
+        html = '<div class="empty-state">No bets locked in today. Go find an edge first.</div>';
+    }
+
+    container.innerHTML = html;
+}
+
+renderBets();
+</script>
+</body>
+</html>

@@ -647,12 +647,229 @@
         flex-shrink: 0;
     }
 
+    /* ===== STEP 5: DASHBOARD ===== */
+    .dash-topbar {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 20px;
+        background: rgba(255,255,255,0.02);
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .dash-topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .dash-topbar h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
+        color: #FFE082;
+        margin: 0;
+    }
+    .dash-btn {
+        padding: 8px 18px;
+        border-radius: 20px;
+        border: 1.5px solid rgba(212,160,23,0.4);
+        background: rgba(212,160,23,0.08);
+        color: #FFE082;
+        font-family: 'Nunito', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        letter-spacing: 0.5px;
+    }
+    .dash-btn:hover {
+        background: rgba(212,160,23,0.18);
+        border-color: #D4A017;
+    }
+    .dash-btn-red {
+        border-color: rgba(239,68,68,0.4);
+        background: rgba(239,68,68,0.08);
+        color: #EF4444;
+    }
+    .dash-btn-red:hover {
+        background: rgba(239,68,68,0.18);
+        border-color: #EF4444;
+    }
+
+    .slate-banner {
+        width: 100%;
+        padding: 10px 20px;
+        text-align: center;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+    .slate-banner.active {
+        background: rgba(16,185,129,0.08);
+        color: #10B981;
+        border-bottom: 1px solid rgba(16,185,129,0.2);
+    }
+    .slate-banner.in-progress {
+        background: rgba(212,160,23,0.08);
+        color: #D4A017;
+        border-bottom: 1px solid rgba(212,160,23,0.2);
+    }
+    .slate-banner.final {
+        background: rgba(138,122,90,0.08);
+        color: #8A7A5A;
+        border-bottom: 1px solid rgba(138,122,90,0.2);
+    }
+
+    .dash-games {
+        width: 100%;
+        max-width: 800px;
+        padding: 16px 20px;
+    }
+    .game-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        margin-bottom: 10px;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 14px;
+        transition: all 0.3s ease;
+    }
+    .game-row:hover {
+        border-color: rgba(212,160,23,0.25);
+    }
+    .game-row.status-live {
+        border-color: rgba(16,185,129,0.35);
+        background: rgba(16,185,129,0.04);
+    }
+    .game-row.status-final {
+        opacity: 0.4;
+    }
+    .game-info {
+        flex: 1;
+    }
+    .game-matchup {
+        font-family: 'Playfair Display', serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #FFE082;
+        margin-bottom: 4px;
+    }
+    .game-detail {
+        font-size: 0.75rem;
+        color: #8A7A5A;
+    }
+    .game-time {
+        font-size: 0.72rem;
+        color: #666;
+        margin-top: 2px;
+    }
+    .game-odds {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+    .odds-chip {
+        padding: 4px 10px;
+        border-radius: 8px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #FFFEF7;
+        text-align: center;
+    }
+    .odds-chip .chip-label {
+        font-size: 0.58rem;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: block;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 10px;
+        border-radius: 10px;
+        font-size: 0.62rem;
+        font-weight: 800;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        margin-left: 12px;
+        white-space: nowrap;
+    }
+    .status-badge.badge-live {
+        background: rgba(16,185,129,0.15);
+        color: #10B981;
+    }
+    .status-badge.badge-final {
+        background: rgba(138,122,90,0.15);
+        color: #8A7A5A;
+    }
+    .pulse-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #10B981;
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    .dash-empty {
+        text-align: center;
+        padding: 60px 20px;
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    .dash-sport-tabs {
+        display: flex;
+        gap: 8px;
+        padding: 12px 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        max-width: 800px;
+    }
+    .sport-tab {
+        padding: 6px 14px;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(255,255,255,0.02);
+        color: #8A7A5A;
+        font-size: 0.72rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .sport-tab:hover {
+        border-color: rgba(212,160,23,0.3);
+        color: #FFE082;
+    }
+    .sport-tab.active {
+        border-color: #D4A017;
+        background: rgba(212,160,23,0.12);
+        color: #FFE082;
+    }
+
     /* ===== RESPONSIVE ===== */
     @media (max-width: 640px) {
         .style-grid { grid-template-columns: 1fr; }
         .sport-grid { grid-template-columns: repeat(2, 1fr); }
         .cap-grid { grid-template-columns: repeat(3, 1fr); }
         .btn-row { flex-direction: column; align-items: center; }
+        .dash-topbar { flex-direction: column; align-items: flex-start; }
+        .game-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+        .game-odds { width: 100%; justify-content: flex-start; }
     }
     @media (max-width: 420px) {
         .sport-grid { grid-template-columns: 1fr; }
@@ -691,6 +908,10 @@
     </div>
     <div class="progress-step">
         <div class="progress-dot" data-step="4"></div>
+        <div class="progress-line" data-line="4"></div>
+    </div>
+    <div class="progress-step">
+        <div class="progress-dot" data-step="5"></div>
     </div>
     <span class="progress-label" id="progressLabel">PROFILE</span>
 </div>
@@ -880,7 +1101,25 @@
         </div>
         <div class="btn-row">
             <button class="btn-secondary" onclick="goToStep(3)">Back</button>
-            <button class="btn-primary" onclick="goToStep(0)">Start Over</button>
+            <button class="btn-primary" onclick="goToStep(5)">Live Slate</button>
+            <button class="btn-secondary" onclick="goToStep(0)">Start Over</button>
+        </div>
+    </div>
+
+    <!-- STEP 5: LIVE DASHBOARD -->
+    <div class="step" id="step5">
+        <div class="dash-topbar">
+            <div class="dash-topbar-left">
+                <h3>Live Slate</h3>
+                <button class="dash-btn" onclick="fetchLiveOdds()">REFRESH SLATE</button>
+                <a href="/bets" class="dash-btn dash-btn-red" style="text-decoration:none;">TODAY'S BETS</a>
+            </div>
+            <button class="dash-btn" onclick="goToStep(4)" style="font-size:0.7rem;">BACK TO SYSTEM</button>
+        </div>
+        <div class="slate-banner active" id="slateBanner">Loading slate...</div>
+        <div class="dash-sport-tabs" id="dashSportTabs"></div>
+        <div class="dash-games" id="dashGames">
+            <div class="dash-empty">Select a sport or hit REFRESH SLATE to load today's lines.</div>
         </div>
     </div>
 
@@ -898,7 +1137,7 @@ let currentStep = 0;
 let selectedStyle = null;
 let selectedSport = null;
 
-const stepLabels = ['WELCOME','PROFILE','SPORT','ANALYSIS','SYSTEM'];
+const stepLabels = ['WELCOME','PROFILE','SPORT','ANALYSIS','SYSTEM','DASHBOARD'];
 
 /* ===== NAVIGATION ===== */
 function goToStep(n) {
@@ -911,6 +1150,7 @@ function goToStep(n) {
     updateProgress();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (n === 3) renderAnalysis();
+    if (n === 5) fetchLiveOdds();
 }
 
 function updateProgress() {
@@ -1256,8 +1496,143 @@ function showToast(msg) {
     setTimeout(() => { t.style.opacity = '0'; }, 2000);
 }
 
+/* ===== DASHBOARD: LIVE SLATE ===== */
+let dashSport = 'nba';
+let slateData = null;
+let refreshInterval = null;
+let finalCheckInterval = null;
+
+const dashSports = ['nba', 'nhl', 'soccer', 'mma', 'boxing'];
+
+function renderSportTabs() {
+    const container = document.getElementById('dashSportTabs');
+    container.innerHTML = dashSports.map(s =>
+        `<button class="sport-tab ${s === dashSport ? 'active' : ''}" onclick="switchDashSport('${s}')">${s.toUpperCase()}</button>`
+    ).join('');
+}
+
+function switchDashSport(sport) {
+    dashSport = sport;
+    renderSportTabs();
+    fetchLiveOdds();
+}
+
+async function fetchLiveOdds() {
+    const gamesEl = document.getElementById('dashGames');
+    const bannerEl = document.getElementById('slateBanner');
+    gamesEl.innerHTML = '<div class="dash-empty">Loading...</div>';
+
+    try {
+        const resp = await fetch(`/api/odds/${dashSport}`);
+        if (!resp.ok) throw new Error('API error');
+        slateData = await resp.json();
+        renderDashboard();
+        setupAutoRefresh();
+    } catch (e) {
+        gamesEl.innerHTML = '<div class="dash-empty">Failed to load slate. Try again.</div>';
+        bannerEl.textContent = 'Error loading slate';
+        bannerEl.className = 'slate-banner final';
+    }
+}
+
+function renderDashboard() {
+    if (!slateData) return;
+    const gamesEl = document.getElementById('dashGames');
+    const bannerEl = document.getElementById('slateBanner');
+    const games = slateData.games || [];
+    const counts = slateData.counts || {};
+
+    // Banner
+    const parts = [];
+    if (counts.pregame) parts.push(`${counts.pregame} pregame`);
+    if (counts.live) parts.push(`${counts.live} live`);
+    if (counts.final) parts.push(`${counts.final} final`);
+
+    if (slateData.slate_status === 'final') {
+        bannerEl.textContent = 'Slate complete';
+        bannerEl.className = 'slate-banner final';
+    } else if (slateData.slate_status === 'in_progress') {
+        bannerEl.textContent = 'All games in progress — ' + parts.join(' · ');
+        bannerEl.className = 'slate-banner in-progress';
+    } else {
+        bannerEl.textContent = parts.join(' · ') || 'No games';
+        bannerEl.className = 'slate-banner active';
+    }
+
+    if (!games.length) {
+        gamesEl.innerHTML = '<div class="dash-empty">No games found for this sport.</div>';
+        return;
+    }
+
+    gamesEl.innerHTML = games.map(g => {
+        const statusClass = g.status === 'live' ? 'status-live' : g.status === 'final' ? 'status-final' : '';
+        let badge = '';
+        if (g.status === 'live') {
+            badge = '<span class="status-badge badge-live"><span class="pulse-dot"></span> LIVE</span>';
+        } else if (g.status === 'final') {
+            badge = '<span class="status-badge badge-final">FINAL</span>';
+        }
+
+        const startTime = g.event_start_time ? formatTime(g.event_start_time) : '';
+
+        let oddsHtml = '';
+        if (g.spread) oddsHtml += `<div class="odds-chip"><span class="chip-label">Spread</span>${g.spread}</div>`;
+        if (g.total) oddsHtml += `<div class="odds-chip"><span class="chip-label">Total</span>${g.total}</div>`;
+        if (g.ml_home) oddsHtml += `<div class="odds-chip"><span class="chip-label">ML</span>${g.ml_home} / ${g.ml_away || ''}</div>`;
+
+        return `
+        <div class="game-row ${statusClass}">
+            <div class="game-info">
+                <div class="game-matchup">${g.away_team || '?'} @ ${g.home_team || '?'}${badge}</div>
+                <div class="game-time">${startTime}</div>
+            </div>
+            <div class="game-odds">${oddsHtml}</div>
+        </div>`;
+    }).join('');
+}
+
+function formatTime(iso) {
+    try {
+        const d = new Date(iso);
+        return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true }) +
+               ' · ' + d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+    } catch { return ''; }
+}
+
+function setupAutoRefresh() {
+    // Clear existing intervals
+    if (refreshInterval) { clearInterval(refreshInterval); refreshInterval = null; }
+    if (finalCheckInterval) { clearInterval(finalCheckInterval); finalCheckInterval = null; }
+
+    if (!slateData) return;
+
+    if (slateData.slate_status === 'active') {
+        // Pregame games exist: refresh every 5 min
+        refreshInterval = setInterval(fetchLiveOdds, 5 * 60 * 1000);
+    } else if (slateData.slate_status === 'in_progress') {
+        // All started, some not final: stop refreshing (lines locked)
+    } else if (slateData.slate_status === 'final') {
+        // Slate complete: check for next day's slate every 30 min
+        finalCheckInterval = setInterval(() => {
+            const now = new Date();
+            // After midnight PT (UTC-8 roughly), fetch fresh
+            const ptHour = (now.getUTCHours() - 8 + 24) % 24;
+            if (ptHour >= 0 && ptHour < 6) {
+                fetchLiveOdds();
+            }
+        }, 30 * 60 * 1000);
+    }
+}
+
 /* ===== INIT ===== */
 updateProgress();
+renderSportTabs();
+
+// Auto-fetch when landing on dashboard via URL hash
+if (window.location.hash === '#dashboard') {
+    goToStep(5);
+    fetchLiveOdds();
+}
 </script>
 </body>
 </html>
