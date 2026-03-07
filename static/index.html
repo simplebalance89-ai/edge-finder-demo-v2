@@ -1634,5 +1634,42 @@ if (window.location.hash === '#dashboard') {
     fetchLiveOdds();
 }
 </script>
+<script>
+/* ===== ERROR LOGGING TO SERVER ===== */
+window.onerror = function(message, source, lineno, colno, error) {
+    try {
+        fetch('/api/errors', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                message: String(message),
+                source: source || '',
+                lineno: lineno || 0,
+                colno: colno || 0,
+                stack: error && error.stack ? error.stack : ''
+            })
+        }).catch(function() {});
+    } catch(e) {}
+    return false;
+};
+window.addEventListener('unhandledrejection', function(event) {
+    try {
+        var reason = event.reason;
+        var msg = reason instanceof Error ? reason.message : String(reason);
+        var stack = reason instanceof Error && reason.stack ? reason.stack : '';
+        fetch('/api/errors', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                message: 'Unhandled Promise Rejection: ' + msg,
+                source: 'promise',
+                lineno: 0,
+                colno: 0,
+                stack: stack
+            })
+        }).catch(function() {});
+    } catch(e) {}
+});
+</script>
 </body>
 </html>

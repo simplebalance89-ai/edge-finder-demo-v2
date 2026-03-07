@@ -1,12 +1,40 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+from collections import deque
 from datetime import datetime, timedelta, timezone
 import os
 import httpx
+import traceback
 
 app = FastAPI(title="Edge Finder Demo")
+
+# ===== IN-MEMORY ERROR LOG =====
+_error_log: deque = deque(maxlen=100)
+
+
+class ClientError(BaseModel):
+    message: str
+    source: str = ""
+    lineno: int = 0
+    colno: int = 0
+    stack: str = ""
+
+
+def log_error(context: str, error: Exception, extra: dict = None):
+    """Log an error to the in-memory error deque."""
+    entry = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "context": context,
+        "error": str(error),
+        "type": type(error).__name__,
+        "traceback": traceback.format_exc(),
+    }
+    if extra:
+        entry["extra"] = extra
+    _error_log.append(entry)
 
 app.add_middleware(
     CORSMiddleware,
@@ -164,7 +192,8 @@ async def get_odds(sport: str):
                 resp.raise_for_status()
                 data = resp.json()
                 games = data if isinstance(data, list) else data.get("games", data.get("events", []))
-        except Exception:
+        except Exception as e:
+            log_error("get_odds/sharpapi", e, {"sport": sport})
             games = _generate_mock_games(sport)
     else:
         games = _generate_mock_games(sport)
@@ -189,6 +218,31 @@ async def get_odds(sport: str):
         "games": games,
         **slate,
     }
+
+
+@app.get("/api/errors")
+async def get_errors():
+    """Return the last 100 errors (newest first)."""
+    return {"errors": list(reversed(_error_log)), "count": len(_error_log)}
+
+
+@app.post("/api/errors")
+async def post_client_error(error: ClientError):
+    """Receive a client-side error report."""
+    entry = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "context": "client",
+        "error": error.message,
+        "type": "ClientError",
+        "traceback": error.stack,
+        "extra": {
+            "source": error.source,
+            "lineno": error.lineno,
+            "colno": error.colno,
+        },
+    }
+    _error_log.append(entry)
+    return {"status": "logged"}
 
 
 @app.get("/health")
